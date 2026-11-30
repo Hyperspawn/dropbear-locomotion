@@ -1,5 +1,10 @@
 # Dropbear Locomotion
 
+[Dropbear](https://github.com/Hyperspawn/Dropbear) › [Learning and control](https://github.com/Hyperspawn/dropbear-wbc) › **dropbear-locomotion**
+
+[![code: PolyForm Noncommercial](https://img.shields.io/badge/code-PolyForm%20Noncommercial%201.0-1f6feb)](LICENSE) [![assets: CC BY-NC-SA 4.0](https://img.shields.io/badge/assets-CC%20BY--NC--SA%204.0-8250df)](LICENSE-ASSETS)
+
+
 COM-guided humanoid locomotion for the Dropbear robot in NVIDIA Isaac Lab,
 trained with RSL-RL PPO. This repository contains the robot USD, complete
 training environment, reward and penalty stack, checkpoint adapters,
@@ -250,7 +255,11 @@ v0.2 terrain checkpoint is explicitly experimental. Push robustness, 0.5+ m/s
 motion, crouched locomotion, and ground-to-stand recovery require additional
 training and verification before physical use.
 
-## License
+## How it fits
 
-Code, policy weights, media, and the supplied USD asset are released under
-[CC BY-NC-SA 4.0](LICENSE).
+Part of **Learning and control** (Training, policies, teleop and the control stack). Hub: [dropbear-wbc](https://github.com/Hyperspawn/dropbear-wbc). Neighbours: [dropbear-wbc](https://github.com/Hyperspawn/dropbear-wbc), [dropbear_motions](https://github.com/Hyperspawn/dropbear_motions), [dropbear-research](https://github.com/Hyperspawn/dropbear-research), [dropbear_control](https://github.com/Hyperspawn/dropbear_control), [dropbear_teleop](https://github.com/Hyperspawn/dropbear_teleop), [dropbear_sim2real](https://github.com/Hyperspawn/dropbear_sim2real), [dropbear_testing](https://github.com/Hyperspawn/dropbear_testing), [llm-control](https://github.com/Hyperspawn/llm-control).
+The whole ecosystem: [Dropbear](https://github.com/Hyperspawn/Dropbear) (start there) · docs: [dropbear_docs](https://github.com/Hyperspawn/dropbear_docs).
+
+## Licence
+
+Code: [PolyForm Noncommercial 1.0.0](LICENSE). Everything else (CAD, models, docs, images, video, data, weights): [CC BY-NC-SA 4.0](LICENSE-ASSETS). Noncommercial use, sharing and remixing are welcome; commercial use needs a license from [Hyperspawn](https://hyperspawn.co) (priyanshu@hyperspawn.co). Files published here before 2026-11-30 keep the CC BY-NC-SA 4.0 licence they were published under (LICENSE-2026). "Dropbear" and "Hyperspawn" are trademarks: see [TRADEMARKS.md](TRADEMARKS.md).
