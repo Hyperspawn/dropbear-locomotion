@@ -13,6 +13,18 @@ policy artifacts. The experimental v0.2.0 update adds terrain-height
 observations, low-obstacle curriculum training, stronger bilateral gait
 shaping, and real training-environment passthrough in the live viewer.
 
+> **Status (Dec 2026):** this repo is the v0.1/v0.2 release and is not being
+> trained further. New walking work is in
+> [dropbear-wbc](https://github.com/Hyperspawn/dropbear-wbc) (`Dropbear-Velocity-Flat-v0`
+> and the AMP walker, `docs/LOCOMOTION.md`). It loads the same USD but fixes
+> three plant problems this one trains with: the left knee locked by a wrong
+> `LL_Revolute121` axis, the hip motors held by joint friction, and an
+> over-constrained ankle. Actuator limits, armature, mass and the motor twin come
+> from `hw_motor_specs` per build there. The limits in
+> `dropbear_walk/isaaclab_asset/dropbear.py` are still the H1-style ones the
+> checkpoints here were trained with, so leave them as they are if you're
+> reproducing these results.
+
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC--BY--NC--SA--4.0-blue)](LICENSE)
 [![Hugging Face](https://img.shields.io/badge/model-Hugging%20Face-yellow)](https://huggingface.co/cudabenchmarktest/dropbear-locomotion)
 
