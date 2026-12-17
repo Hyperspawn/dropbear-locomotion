@@ -313,11 +313,14 @@ DROPBEAR_CFG = DropbearArticulationCfg(
         # d=5 gives ζ≈0.25, reducing pelvis oscillation during weight transfer.
         "hips": ImplicitActuatorCfg(
             joint_names_expr=PG_JOINTS + HIP_JOINTS,
-            effort_limit=200.0,
-            velocity_limit=23.0,
+            # Final build: RMD-X8-P20-120 V4 on all six (dropbear-wbc final_2026_11_29).
+            # 120 N*m peak, 158 rpm no-load = 16.5 rad/s, armature = 1.5e-4 kg*m^2 x 19.61^2.
+            # Was 200 N*m / 23 rad/s (H1 values), 1.7-1.4x over the motor.
+            effort_limit=120.0,
+            velocity_limit=16.5,
             stiffness=150.0,
             damping=5.0,
-            armature=0.01,
+            armature=0.058,
         ),
         # --- Knees (2): highest peak torque, most-loaded joints ---
         # damping raised 4→12: critical damping at k=200, I≈0.5 kg·m² requires
@@ -326,11 +329,16 @@ DROPBEAR_CFG = DropbearArticulationCfg(
         # causing visible knee oscillation that destabilised the second step.
         "knees": ImplicitActuatorCfg(
             joint_names_expr=KNEE_JOINTS,
-            effort_limit=300.0,
-            velocity_limit=14.0,
+            # Final build: RMD-X10-P20-200 V4.1 on the knee crank (motor space, before the four-bar).
+            # 170 N*m peak, 80 rpm no-load = 8.4 rad/s. Was 300 N*m / 14 rad/s (H1 values).
+            # Armature: 0.068 if the sheet's 0.003387 kg*m^2 is rotor x ratio (V3 convention, as the
+            # X10-40 / X10-100 catalog rows are), up to ~0.23 if the rotor matches the X10 V3's 5.67 kg*cm^2.
+            # Unconfirmed until a spin-down test; 0.068 is the low end.
+            effort_limit=170.0,
+            velocity_limit=8.4,
             stiffness=200.0,
             damping=12.0,
-            armature=0.01,
+            armature=0.068,
         ),
         # --- Ankle-ish (4): IMPORTANT — increase stiffness + torque for push-off ---
         # Ankles are the primary push-off joint. The second step fails because
@@ -341,8 +349,10 @@ DROPBEAR_CFG = DropbearArticulationCfg(
         # and not some other link — if they're the wrong joints, adjust accordingly.
         "ankles": ImplicitActuatorCfg(
             joint_names_expr=ANKLE_JOINTS,
-            effort_limit=80.0,
-            velocity_limit=9.0,
+            # Final build: RMD-X6-P20-60 V4 on the calf motors. 60 N*m peak, 176 rpm = 18.4 rad/s.
+            # Was 80 N*m (over the motor). Armature 0.66e-4 x 19.61^2 = 0.025 (left at 0.01 below).
+            effort_limit=60.0,
+            velocity_limit=18.4,
             stiffness=80.0,
             damping=4.0,
             armature=0.01,
